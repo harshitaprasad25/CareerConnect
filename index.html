@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CareerConnect - Job Portal</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f0f4f8;
+
+    color: #243247;
+
+}
+
+header {
+
+    background: #142b4a;
+
+    color: white;
+
+    padding: 25px;
+
+    text-align: center;
+
+}
+
+header h1 {
+
+    margin: 0;
+
+    font-size: 38px;
+
+}
+
+nav {
+
+    background: #245bc1;
+
+    text-align: center;
+
+    padding: 10px;
+
+}
+
+nav button {
+
+    background: transparent;
+
+    font-weight: bold;
+
+}
+
+.hero {
+
+    background: linear-gradient(120deg, #142b4a, #3975d5);
+
+    color: white;
+
+    padding: 45px 20px;
+
+    text-align: center;
+
+}
+
+.hero h1 {
+
+    font-size: 36px;
+
+}
+
+.container {
+
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 20px;
+
+}
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 4px 15px #00000015;
+
+}
+
+.filters {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 15px;
+
+}
+
+label {
+
+    display: block;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+
+}
+
+input, select, textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 8px 0;
+
+    border: 1px solid #ccd5df;
+
+    border-radius: 6px;
+
+    font-size: 15px;
+
+    background: white;
+
+    color: #243247;
+
+}
+
+input {
+
+    pointer-events: auto;
+
+    user-select: text;
+
+}
+
+input:focus, select:focus, textarea:focus {
+
+    outline: 2px solid #3975d5;
+
+}
+
+textarea {
+
+    min-height: 100px;
+
+}
+
+button {
+
+    background: #245bc1;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 6px;
+
+    padding: 11px 18px;
+
+    margin: 5px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+button:hover {
+
+    background: #142b4a;
+
+}
+
+.reset {
+
+    background: #64748b;
+
+}
+
+.green {
+
+    background: #218838;
+
+}
+
+.red {
+
+    background: #dc3545;
+
+}
+
+.teal {
+
+    background: #087f8c;
+
+}
+
+.hidden {
+
+    display: none !important;
+
+}
+
+.job {
+
+    background: #f5f8fc;
+
+    border-left: 5px solid #245bc1;
+
+    padding: 20px;
+
+    margin: 15px 0;
+
+    border-radius: 8px;
+
+}
+
+.job h3 {
+
+    color: #142b4a;
+
+    margin-top: 0;
+
+}
+
+.tag {
+
+    display: inline-block;
+
+    background: #e0ebff;
+
+    color: #245bc1;
+
+    padding: 6px 10px;
+
+    margin: 3px;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+
+}
+
+.notice {
+
+    background: #fff4d8;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    margin: 15px 0;
+
+}
+
+.small {
+
+    font-size: 13px;
+
+    color: #64748b;
+
+}
+
+.company-wrapper {
+
+    position: relative;
+
+}
+
+.suggestions {
+
+    position: absolute;
+
+    top: 100%;
+
+    left: 0;
+
+    right: 0;
+
+    background: white;
+
+    box-shadow: 0 4px 15px #00000025;
+
+    border-radius: 6px;
+
+    max-height: 220px;
+
+    overflow-y: auto;
+
+    z-index: 100;
+
+}
+
+.suggestions:empty {
+
+    display: none;
+
+}
+
+.company-option {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    background: white;
+
+    color: #243247;
+
+    margin: 0;
+
+    border-radius: 0;
+
+    border-bottom: 1px solid #eeeeee;
+
+}
+
+.company-option:hover {
+
+    background: #e0ebff;
+
+    color: #245bc1;
+
+}
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 15px;
+
+}
+
+.stat {
+
+    background: #e0ebff;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+}
+
+#jobCount {
+
+    color: #245bc1;
+
+    font-weight: bold;
+
+}
+
+footer {
+
+    background: #142b4a;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+@media(max-width: 600px) {
+
+    .container {
+
+        padding: 10px;
+
+    }
+
+    .card {
+
+        padding: 15px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 26px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>CareerConnect</h1>
+
+    <p>Your Career, Your Future</p>
+
+</header>
+
+<nav>
+
+    <button onclick="showPage('home')">Home</button>
+
+    <button onclick="showPage('login')">Login</button>
+
+    <button onclick="showPage('register')">Register</button>
+
+    <button onclick="showPage('dashboard')">Dashboard</button>
+
+    <button onclick="logout()">Logout</button>
+
+</nav>
+
+<div class="hero">
+
+    <h1>Find Your Dream Job</h1>
+
+    <p>Explore Technical and Non-Technical Opportunities</p>
+
+    <p>Search. Apply. Build Your Future.</p>
+
+</div>
+
+<div class="container">
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page">
+
+<div class="card">
+
+<h2>Search Jobs</h2>
+
+<div class="filters">
+
+<div>
+
+<label>Job Category</label>
+
+<select id="searchCategory"
+
+onchange="changeCategory()"></select>
+
+</div>
+
+<div>
+
+<label>Job Title</label>
+
+<select id="searchTitle"></select>
+
+</div>
+
+<div>
+
+<label for="searchCompany">Company Name</label>
+
+<div class="company-wrapper">
+
+<input type="text"
+
+id="searchCompany"
+
+placeholder="Type any company name"
+
+autocomplete="off">
+
+<div id="searchSuggestions"
+
+class="suggestions"></div>
+
+</div>
+
+</div>
+
+<div>
+
+<label>Job Location</label>
+
+<select id="searchLocation"></select>
+
+</div>
+
+<div>
+
+<label>Job Type</label>
+
+<select id="searchType"></select>
+
+</div>
+
+<div>
+
+<label>Experience</label>
+
+<select id="searchExperience"></select>
+
+</div>
+
+</div>
+
+<button onclick="displayJobs()">Search Jobs</button>
+
+<button class="reset" onclick="resetFilters()">
+
+Reset Filters
+
+</button>
+
+<hr>
+
+<h2>Available Jobs</h2>
+
+<p class="small">
+
+Educational project. Sample vacancies and salaries
+
+are fictional and are not live company openings.
+
+</p>
+
+<p id="jobCount"></p>
+
+<div id="jobList"></div>
+
+<button id="moreButton" onclick="loadMore()">
+
+Load More Jobs
+
+</button>
+
+</div>
+
+</section>
+
+<!-- REGISTRATION PAGE -->
+
+<section id="register" class="page card hidden">
+
+<h2>Create Account</h2>
+
+<label>Full Name</label>
+
+<input id="regName" type="text"
+
+placeholder="Enter your name">
+
+<label>Email Address</label>
+
+<input id="regEmail" type="email"
+
+placeholder="Enter your email">
+
+<label>Password</label>
+
+<input id="regPassword" type="password"
+
+placeholder="Minimum 8 characters" minlength="8">
+
+<label>Register As</label>
+
+<select id="regRole">
+
+<option value="seeker">Job Seeker</option>
+
+<option value="recruiter">Recruiter</option>
+
+</select>
+
+<p class="small">Use fictional login details for this demo.</p>
+
+<button onclick="registerUser()">Register</button>
+
+</section>
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="page card hidden">
+
+<h2>Login to CareerConnect</h2>
+
+<label>Email Address</label>
+
+<input id="loginEmail" type="email"
+
+placeholder="Enter your email">
+
+<label>Password</label>
+
+<input id="loginPassword" type="password"
+
+placeholder="Enter your password">
+
+<button onclick="loginUser()">Login</button>
+
+<hr>
+
+<h3>Demo Login Accounts</h3>
+
+<p>Job Seeker: student@demo.com</p>
+
+<p>Password: Student@123</p>
+
+<p>Recruiter: recruiter@demo.com</p>
+
+<p>Password: Recruiter@123</p>
+
+<p>Admin: admin@demo.com</p>
+
+<p>Password: Admin@123</p>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page card hidden">
+
+<h2 id="welcome"></h2>
+
+<p id="userRole"></p>
+
+<!-- JOB SEEKER PANEL -->
+
+<div id="seekerPanel" class="hidden">
+
+<h3>Saved Jobs</h3>
+
+<div id="savedJobList"></div>
+
+</div>
+
+<!-- RECRUITER PANEL -->
+
+<div id="recruiterPanel" class="hidden">
+
+<h3>Post a New Job</h3>
+
+<label>Job Category</label>
+
+<select id="postCategory"
+
+onchange="changePostCategory()"></select>
+
+<label>Job Title</label>
+
+<select id="postTitle"></select>
+
+<label>Company Name</label>
+
+<div class="company-wrapper">
+
+<input id="postCompany" type="text"
+
+placeholder="Enter company name"
+
+autocomplete="off">
+
+<div id="postSuggestions"
+
+class="suggestions"></div>
+
+</div>
+
+<label>Location</label>
+
+<select id="postLocation"></select>
+
+<label>Job Type</label>
+
+<select id="postType"></select>
+
+<label>Experience</label>
+
+<select id="postExperience"></select>
+
+<label>Salary</label>
+
+<input id="postSalary"
+
+placeholder="Rs. 25000 per month">
+
+<label>Qualification</label>
+
+<input id="postQualification"
+
+placeholder="B.Tech / BCA / MBA">
+
+<label>Job Description</label>
+
+<textarea id="postDescription"
+
+placeholder="Enter job description"></textarea>
+
+<button onclick="postJob()">Post Job</button>
+
+<h3>My Posted Jobs</h3>
+
+<div id="postedJobList"></div>
+
+</div>
+
+<!-- ADMIN PANEL -->
+
+<div id="adminPanel" class="hidden">
+
+<h3>Admin Dashboard</h3>
+
+<div class="stats">
+
+<div class="stat">
+
+<h2 id="totalUsers"></h2>
+
+Total Users
+
+</div>
+
+<div class="stat">
+
+<h2 id="totalJobs"></h2>
+
+Total Jobs
+
+</div>
+
+<div class="stat">
+
+<h2 id="totalApplications"></h2>
+
+Applications
+
+</div>
+
+</div>
+
+<h3>Registered Users</h3>
+
+<div id="userList"></div>
+
+<h3>Manage Jobs</h3>
+
+<div id="adminJobs"></div>
+
+<button id="adminMore"
+
+onclick="loadAdminJobs()">Load More</button>
+
+</div>
+
+<hr>
+
+<h3>Job Applications</h3>
+
+<div id="applicationList"></div>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>CareerConnect - Job Portal Web Application</p>
+
+<p>Full Stack Development Internship Project Prototype</p>
+
+<p>Educational Demonstration Only</p>
+
+</footer>
+
+<script>
+
+// =====================================
+
+// JOB CATEGORIES
+
+// =====================================
+
+const categories = {
+
+"Information Technology": [
+
+    "Software Engineer",
+
+    "Software Developer",
+
+    "Web Development Engineer",
+
+    "Full Stack Developer",
+
+    "Frontend Developer",
+
+    "Backend Developer",
+
+    "Web Developer",
+
+    "React Developer",
+
+    "Java Developer",
+
+    "Python Developer",
+
+    "PHP Developer",
+
+    "Android Developer",
+
+    "iOS Developer",
+
+    "Data Scientist",
+
+    "Data Analyst",
+
+    "AI Engineer",
+
+    "Machine Learning Engineer",
+
+    "Cloud Engineer",
+
+    "DevOps Engineer",
+
+    "Cyber Security Analyst",
+
+    "Database Administrator",
+
+    "Software Tester",
+
+    "UI/UX Designer",
+
+    "Network Engineer",
+
+    "IT Support Engineer",
+
+    "Web Developer Intern"
+
+],
+
+"Education": [
+
+    "Educator",
+
+    "School Teacher",
+
+    "Primary Teacher",
+
+    "Computer Teacher",
+
+    "Mathematics Teacher",
+
+    "English Teacher",
+
+    "Science Teacher",
+
+    "Professor",
+
+    "Assistant Professor",
+
+    "Lecturer",
+
+    "Online Tutor",
+
+    "Academic Counsellor"
+
+],
+
+"Management and HR": [
+
+    "HR Executive",
+
+    "HR Manager",
+
+    "Recruiter",
+
+    "Business Analyst",
+
+    "Project Manager",
+
+    "Operations Manager",
+
+    "Office Administrator",
+
+    "Business Development Executive"
+
+],
+
+"Finance and Banking": [
+
+    "Accountant",
+
+    "Financial Analyst",
+
+    "Bank Manager",
+
+    "Banking Executive",
+
+    "Auditor",
+
+    "Tax Consultant",
+
+    "Investment Analyst",
+
+    "Insurance Advisor"
+
+],
+
+"Marketing and Sales": [
+
+    "Digital Marketing Executive",
+
+    "Marketing Manager",
+
+    "Sales Executive",
+
+    "Sales Manager",
+
+    "SEO Specialist",
+
+    "Social Media Manager",
+
+    "Content Writer"
+
+],
+
+"Healthcare": [
+
+    "Doctor",
+
+    "Nurse",
+
+    "Pharmacist",
+
+    "Medical Lab Technician",
+
+    "Physiotherapist",
+
+    "Dentist",
+
+    "Nutritionist",
+
+    "Hospital Administrator"
+
+],
+
+"Engineering": [
+
+    "Civil Engineer",
+
+    "Mechanical Engineer",
+
+    "Electrical Engineer",
+
+    "Electronics Engineer",
+
+    "Automobile Engineer",
+
+    "Site Engineer",
+
+    "Production Engineer",
+
+    "Quality Engineer"
+
+],
+
+"Design and Media": [
+
+    "Graphic Designer",
+
+    "Video Editor",
+
+    "Photographer",
+
+    "Fashion Designer",
+
+    "Interior Designer",
+
+    "Journalist",
+
+    "Animator"
+
+],
+
+"Non-Technical": [
+
+    "Customer Support Executive",
+
+    "Receptionist",
+
+    "Data Entry Operator",
+
+    "Office Assistant",
+
+    "Executive Assistant",
+
+    "Travel Consultant",
+
+    "Hotel Manager",
+
+    "Retail Executive",
+
+    "Logistics Coordinator",
+
+    "Delivery Executive"
+
+]
+
+};
+
+// =====================================
+
+// COMPANY DATABASE
+
+// =====================================
+
+const companies = [
+
+    "Accenture",
+
+    "Adobe",
+
+    "Airtel",
+
+    "Amazon",
+
+    "Apollo Hospitals",
+
+    "Apple",
+
+    "Axis Bank",
+
+    "Capgemini",
+
+    "Cognizant",
+
+    "Deloitte",
+
+    "Echiofy Private Limited",
+
+    "EY",
+
+    "Flipkart",
+
+    "Fortis Healthcare",
+
+    "Genpact",
+
+    "Google",
+
+    "HCL Technologies",
+
+    "HDFC Bank",
+
+    "HRify",
+
+    "IBM",
+
+    "ICICI Bank",
+
+    "Infosys",
+
+    "Intel",
+
+    "Internshala",
+
+    "Jio",
+
+    "KPMG",
+
+    "Larsen and Toubro",
+
+    "LinkedIn",
+
+    "Maruti Suzuki",
+
+    "Meesho",
+
+    "Meta",
+
+    "Microsoft",
+
+    "Myntra",
+
+    "Netflix",
+
+    "Nykaa",
+
+    "Oracle",
+
+    "Paytm",
+
+    "Physics Wallah",
+
+    "PwC",
+
+    "Reliance Industries",
+
+    "Salesforce",
+
+    "Samsung",
+
+    "Shopify",
+
+    "Swiggy",
+
+    "Tata Motors",
+
+    "TCS",
+
+    "Tech Mahindra",
+
+    "Tesla",
+
+    "Unacademy",
+
+    "Vedantu",
+
+    "Wipro",
+
+    "Zoho",
+
+    "Zomato"
+
+];
+
+// =====================================
+
+// LOCATIONS
+
+// =====================================
+
+const locations = [
+
+    "New Delhi",
+
+    "Uttar Pradesh",
+
+    "Haryana",
+
+    "Punjab",
+
+    "West Bengal",
+
+    "Uttarakhand",
+
+    "Himachal Pradesh",
+
+    "Rajasthan",
+
+    "Madhya Pradesh",
+
+    "Maharashtra",
+
+    "Gujarat",
+
+    "Bihar",
+
+    "Jharkhand",
+
+    "Chhattisgarh",
+
+    "Odisha",
+
+    "Assam",
+
+    "Sikkim",
+
+    "Meghalaya",
+
+    "Manipur",
+
+    "Mizoram",
+
+    "Nagaland",
+
+    "Tripura",
+
+    "Arunachal Pradesh",
+
+    "Goa",
+
+    "Karnataka",
+
+    "Kerala",
+
+    "Tamil Nadu",
+
+    "Telangana",
+
+    "Andhra Pradesh",
+
+    "Chandigarh",
+
+    "Jammu and Kashmir",
+
+    "Ladakh",
+
+    "Puducherry",
+
+    "Lakshadweep",
+
+    "Andaman and Nicobar Islands",
+
+    "Dadra and Nagar Haveli and Daman and Diu",
+
+    "Meerut, Uttar Pradesh",
+
+    "Agra, Uttar Pradesh",
+
+    "Noida, Uttar Pradesh",
+
+    "Lucknow, Uttar Pradesh",
+
+    "Ghaziabad, Uttar Pradesh",
+
+    "Gurugram, Haryana",
+
+    "Faridabad, Haryana",
+
+    "Dehradun, Uttarakhand",
+
+    "Haridwar, Uttarakhand",
+
+    "Mumbai, Maharashtra",
+
+    "Pune, Maharashtra",
+
+    "Bengaluru, Karnataka",
+
+    "Hyderabad, Telangana",
+
+    "Kolkata, West Bengal",
+
+    "Chennai, Tamil Nadu",
+
+    "Jaipur, Rajasthan",
+
+    "Ahmedabad, Gujarat",
+
+    "Remote / Work From Home"
+
+];
+
+const types = [
+
+    "Full Time",
+
+    "Part Time",
+
+    "Internship",
+
+    "Remote",
+
+    "Contract"
+
+];
+
+const experiences = [
+
+    "Fresher",
+
+    "0-1 Year",
+
+    "1-3 Years",
+
+    "3-5 Years",
+
+    "5+ Years"
+
+];
+
+// =====================================
+
+// HELPER FUNCTIONS
+
+// =====================================
+
+const get = id => document.getElementById(id);
+
+const value = id => get(id).value.trim();
+
+function esc(text) {
+
+    return String(text).replace(/[&<>"']/g, c => ({
+
+        "&": "&amp;",
+
+        "<": "&lt;",
+
+        ">": "&gt;",
+
+        '"': "&quot;",
+
+        "'": "&#39;"
+
+    }[c]));
+
+}
+
+function normalize(text) {
+
+    const name = String(text)
+
+        .toLowerCase()
+
+        .replace(/[^a-z0-9]/g, "");
+
+    if (["echo5", "echio5", "echofy"].includes(name)) {
+
+        return "echiofy";
+
+    }
+
+    return name;
+
+}
+
+function fillSelect(id, items, first) {
+
+    get(id).innerHTML = "";
+
+    if (first) {
+
+        get(id).add(new Option(first, ""));
+
+    }
+
+    items.forEach(item => {
+
+        get(id).add(new Option(item, item));
+
+    });
+
+}
+
+function changeCategory() {
+
+    const category = value("searchCategory");
+
+    fillSelect(
+
+        "searchTitle",
+
+        category
+
+            ? categories[category]
+
+            : Object.values(categories).flat().sort(),
+
+        "All Job Titles"
+
+    );
+
+}
+
+function changePostCategory() {
+
+    fillSelect(
+
+        "postTitle",
+
+        categories[value("postCategory")] || [],
+
+        "Select Job Title"
+
+    );
+
+}
+
+fillSelect("searchCategory",
+
+    Object.keys(categories), "All Categories");
+
+fillSelect("searchLocation",
+
+    locations, "All Locations");
+
+fillSelect("searchType",
+
+    types, "All Job Types");
+
+fillSelect("searchExperience",
+
+    experiences, "All Experience Levels");
+
+fillSelect("postCategory",
+
+    Object.keys(categories), "Select Category");
+
+fillSelect("postLocation",
+
+    locations, "Select Location");
+
+fillSelect("postType", types);
+
+fillSelect("postExperience", experiences);
+
+changeCategory();
+
+changePostCategory();
+
+// =====================================
+
+// LOCAL STORAGE
+
+// =====================================
+
+const storageKey = "careerconnect_vscode_v1";
+
+const defaultData = {
+
+    users: [
+
+        {
+
+            id: 1,
+
+            name: "Demo Recruiter",
+
+            email: "recruiter@demo.com",
+
+            password: "Recruiter@123",
+
+            role: "recruiter"
+
+        },
+
+        {
+
+            id: 2,
+
+            name: "Administrator",
+
+            email: "admin@demo.com",
+
+            password: "Admin@123",
+
+            role: "admin"
+
+        },
+
+        {
+
+            id: 3,
+
+            name: "Demo Student",
+
+            email: "student@demo.com",
+
+            password: "Student@123",
+
+            role: "seeker"
+
+        }
+
+    ],
+
+    postedJobs: [],
+
+    applications: [],
+
+    savedJobs: [],
+
+    deletedJobs: []
+
+};
+
+let db;
+
+try {
+
+    db = JSON.parse(
+
+        localStorage.getItem(storageKey)
+
+    ) || defaultData;
+
+} catch {
+
+    db = defaultData;
+
+}
+
+let currentUser = null;
+
+function saveData() {
+
+    try {
+
+        localStorage.setItem(
+
+            storageKey,
+
+            JSON.stringify(db)
+
+        );
+
+    } catch {
+
+        alert("Browser storage unavailable. Data may not persist.");
+
+    }
+
+}
+
+function newId() {
+
+    return Date.now() * 1000 +
+
+        Math.floor(Math.random() * 1000);
+
+}
+
+// =====================================
+
+// GENERATE SAMPLE JOBS
+
+// =====================================
+
+function generateJobs() {
+
+    const jobs = [];
+
+    let id = 100;
+
+    const groups = {
+
+        "Education": [
+
+            "Physics Wallah",
+
+            "Unacademy",
+
+            "Vedantu"
+
+        ],
+
+        "Finance and Banking": [
+
+            "HDFC Bank",
+
+            "ICICI Bank",
+
+            "Axis Bank"
+
+        ],
+
+        "Healthcare": [
+
+            "Apollo Hospitals",
+
+            "Fortis Healthcare"
+
+        ],
+
+        "Engineering": [
+
+            "Tata Motors",
+
+            "Tesla",
+
+            "Maruti Suzuki",
+
+            "Larsen and Toubro"
+
+        ]
+
+    };
+
+    companies.forEach(company => {
+
+        const selected = [
+
+            "Information Technology",
+
+            "Management and HR",
+
+            "Marketing and Sales",
+
+            "Non-Technical",
+
+            "Design and Media"
+
+        ];
+
+        Object.keys(groups).forEach(category => {
+
+            if (groups[category].includes(company)) {
+
+                selected.push(category);
+
+            }
+
+        });
+
+        selected.forEach(category => {
+
+            categories[category].forEach((title, index) => {
+
+                const variants = [
+
+                    ["New Delhi", "Internship", "Fresher"],
+
+                    ["New Delhi", "Full Time", "Fresher"],
+
+                    ["Uttar Pradesh", "Full Time", "Fresher"],
+
+                    ["Remote / Work From Home", "Remote", "0-1 Year"],
+
+                    [locations[index % locations.length],
+
+                        "Full Time", "1-3 Years"]
+
+                ];
+
+                variants.forEach(item => {
+
+                    jobs.push({
+
+                        id: id++,
+
+                        owner: 1,
+
+                        company,
+
+                        category,
+
+                        title,
+
+                        location: item[0],
+
+                        type: item[1],
+
+                        experience: item[2],
+
+                        salary: item[1] === "Internship"
+
+                            ? "Rs. 10,000 - 20,000/month"
+
+                            : "Rs. 25,000 - 50,000/month",
+
+                        qualification:
+
+                            category === "Information Technology"
+
+                            ? "B.Tech / BCA / MCA or relevant skills"
+
+                            : "Relevant degree or qualification",
+
+                        description:
+
+                            "Sample opportunity for " + title +
+
+                            ". Relevant skills and communication required.",
+
+                        demo: true
+
+                    });
+
+                });
+
+            });
+
+        });
+
+    });
+
+    return jobs;
+
+}
+
+const sampleJobs = generateJobs();
+
+function allJobs() {
+
+    return [...db.postedJobs, ...sampleJobs]
+
+        .filter(job => !db.deletedJobs.includes(job.id));
+
+}
+
+// =====================================
+
+// COMPANY AUTOCOMPLETE
+
+// =====================================
+
+function setupAutocomplete(inputId, boxId) {
+
+    const input = get(inputId);
+
+    const box = get(boxId);
+
+    function suggest() {
+
+        box.innerHTML = "";
+
+        const typed = normalize(input.value);
+
+        if (!typed) return;
+
+        const names = [...new Set([
+
+            ...companies,
+
+            ...db.postedJobs.map(job => job.company)
+
+        ])].sort();
+
+        names.filter(name =>
+
+            normalize(name).includes(typed)
+
+        ).slice(0, 8).forEach(name => {
+
+            const option = document.createElement("button");
+
+            option.type = "button";
+
+            option.className = "company-option";
+
+            option.textContent = name;
+
+            option.addEventListener("mousedown", event => {
+
+                event.preventDefault();
+
+            });
+
+            option.addEventListener("click", () => {
+
+                input.value = name;
+
+                box.innerHTML = "";
+
+            });
+
+            box.appendChild(option);
+
+        });
+
+    }
+
+    input.addEventListener("input", suggest);
+
+    input.addEventListener("focus", suggest);
+
+    input.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+
+            box.innerHTML = "";
+
+        }
+
+        if (event.key === "Enter") {
+
+            box.innerHTML = "";
+
+            if (inputId === "searchCompany") {
+
+                displayJobs();
+
+            }
+
+        }
+
+    });
+
+    document.addEventListener("click", event => {
+
+        if (event.target !== input &&
+
+            !box.contains(event.target)) {
+
+            box.innerHTML = "";
+
+        }
+
+    });
+
+}
+
+setupAutocomplete("searchCompany", "searchSuggestions");
+
+setupAutocomplete("postCompany", "postSuggestions");
+
+// =====================================
+
+// PAGE NAVIGATION
+
+// =====================================
+
+function showPage(page) {
+
+    if (page === "dashboard" && !currentUser) {
+
+        alert("Please login first!");
+
+        page = "login";
+
+    }
+
+    document.querySelectorAll(".page").forEach(section => {
+
+        section.classList.add("hidden");
+
+    });
+
+    get(page).classList.remove("hidden");
+
+    if (page === "home") {
+
+        displayJobs();
+
+    }
+
+    if (page === "dashboard") {
+
+        showDashboard();
+
+    }
+
+}
+
+// =====================================
+
+// JOB CARD
+
+// =====================================
+
+function jobCard(job) {
+
+    const saved = currentUser &&
+
+        db.savedJobs.some(item =>
+
+            item.userId === currentUser.id &&
+
+            item.jobId === job.id
+
+        );
+
+    return `
+
+    <div class="job">
+
+        <h3>${esc(job.title)}</h3>
+
+        <p><b>Company:</b> ${esc(job.company)}</p>
+
+        <p><b>Location:</b> ${esc(job.location)}</p>
+
+        <p><b>Salary:</b> ${esc(job.salary)}</p>
+
+        <p><b>Qualification:</b>
+
+        ${esc(job.qualification)}</p>
+
+        <span class="tag">${esc(job.category)}</span>
+
+        <span class="tag">${esc(job.type)}</span>
+
+        <span class="tag">${esc(job.experience)}</span>
+
+        <span class="tag">
+
+        ${job.demo ? "Demo Vacancy" : "User Posted"}
+
+        </span>
+
+        <p>${esc(job.description)}</p>
+
+        <button onclick="applyJob(${job.id})">
+
+        Apply Now
+
+        </button>
+
+        <button class="teal"
+
+        onclick="toggleSaveJob(${job.id})">
+
+        ${saved ? "Remove Saved Job" : "Save Job"}
+
+        </button>
+
+    </div>`;
+
+}
+
+// =====================================
+
+// JOB SEARCH AND FILTERING
+
+// =====================================
+
+let visibleLimit = 12;
+
+function displayJobs(reset = true) {
+
+    if (reset) visibleLimit = 12;
+
+    get("searchSuggestions").innerHTML = "";
+
+    const category = value("searchCategory");
+
+    const title = value("searchTitle");
+
+    const rawCompany = value("searchCompany");
+
+    const company = normalize(rawCompany);
+
+    const location = value("searchLocation");
+
+    const type = value("searchType");
+
+    const experience = value("searchExperience");
+
+    const jobs = allJobs();
+
+    const companyMatch = job =>
+
+        !company ||
+
+        normalize(job.company).includes(company);
+
+    const locationMatch = job =>
+
+        !location ||
+
+        job.location === location ||
+
+        job.location.endsWith(", " + location);
+
+    let filtered = jobs.filter(job =>
+
+        (!category || job.category === category) &&
+
+        (!title || job.title === title) &&
+
+        companyMatch(job) &&
+
+        locationMatch(job) &&
+
+        (!type || job.type === type) &&
+
+        (!experience || job.experience === experience)
+
+    );
+
+    let message = "";
+
+    if (filtered.length === 0) {
+
+        const sameCompany = company
+
+            ? jobs.filter(companyMatch)
+
+            : [];
+
+        const pool = sameCompany.length
+
+            ? sameCompany
+
+            : jobs;
+
+        filtered = pool.map(job => {
+
+            let score = 0;
+
+            if (title && job.title === title) score += 10;
+
+            if (category && job.category === category) score += 6;
+
+            if (company && companyMatch(job)) score += 12;
+
+            if (location && locationMatch(job)) score += 4;
+
+            if (type && job.type === type) score += 3;
+
+            if (experience && job.experience === experience) score += 2;
+
+            return {job, score};
+
+        }).filter(item => item.score > 0)
+
+          .sort((a, b) => b.score - a.score)
+
+          .map(item => item.job);
+
+        if (!filtered.length) {
+
+            filtered = jobs.slice(0, 24);
+
+        }
+
+        if (company && !sameCompany.length) {
+
+            message = `
+
+            <div class="notice">
+
+            No sample vacancies found for
+
+            <b>${esc(rawCompany)}</b>.
+
+            Showing alternative opportunities
+
+            from other companies.
+
+            </div>`;
+
+        } else {
+
+            message = `
+
+            <div class="notice">
+
+            No exact matching jobs found.
+
+            Showing similar job opportunities.
+
+            </div>`;
+
+        }
+
+        get("jobCount").textContent =
+
+            "0 exact matches | " +
+
+            filtered.length + " recommended jobs";
+
+    } else {
+
+        get("jobCount").textContent =
+
+            filtered.length + " matching jobs found";
+
+    }
+
+    get("jobList").innerHTML =
+
+        message +
+
+        filtered.slice(0, visibleLimit)
+
+            .map(jobCard).join("");
+
+    get("moreButton").classList.toggle(
+
+        "hidden",
+
+        filtered.length <= visibleLimit
+
+    );
+
+}
+
+function loadMore() {
+
+    visibleLimit += 12;
+
+    displayJobs(false);
+
+}
+
+function resetFilters() {
+
+    [
+
+        "searchCategory",
+
+        "searchCompany",
+
+        "searchLocation",
+
+        "searchType",
+
+        "searchExperience"
+
+    ].forEach(id => {
+
+        get(id).value = "";
+
+    });
+
+    changeCategory();
+
+    displayJobs();
+
+}
+
+// =====================================
+
+// REGISTRATION
+
+// =====================================
+
+function registerUser() {
+
+    const name = value("regName");
+
+    const email = value("regEmail").toLowerCase();
+
+    const password = get("regPassword").value;
+
+    const role = value("regRole");
+
+    if (!name || !email ||
+
+        !get("regEmail").checkValidity()) {
+
+        alert("Please enter valid name and email.");
+
+        return;
+
+    }
+
+    if (password.length < 8) {
+
+        alert("Password must contain at least 8 characters.");
+
+        return;
+
+    }
+
+    if (db.users.some(user => user.email === email)) {
+
+        alert("Email already registered!");
+
+        return;
+
+    }
+
+    db.users.push({
+
+        id: newId(),
+
+        name,
+
+        email,
+
+        password,
+
+        role
+
+    });
+
+    saveData();
+
+    alert("Registration Successful!");
+
+    get("regName").value = "";
+
+    get("regEmail").value = "";
+
+    get("regPassword").value = "";
+
+    get("loginEmail").value = email;
+
+    showPage("login");
+
+}
+
+// =====================================
+
+// LOGIN AND LOGOUT
+
+// =====================================
+
+function loginUser() {
+
+    const email = value("loginEmail").toLowerCase();
+
+    const password = get("loginPassword").value;
+
+    currentUser = db.users.find(user =>
+
+        user.email === email &&
+
+        user.password === password
+
+    ) || null;
+
+    if (!currentUser) {
+
+        alert("Invalid email or password!");
+
+        return;
+
+    }
+
+    get("loginPassword").value = "";
+
+    alert("Login Successful!");
+
+    showPage("dashboard");
+
+}
+
+function logout() {
+
+    currentUser = null;
+
+    alert("Logged Out Successfully!");
+
+    showPage("home");
+
+}
+
+// =====================================
+
+// POST JOB
+
+// =====================================
+
+function postJob() {
+
+    if (!currentUser ||
+
+        currentUser.role !== "recruiter") return;
+
+    const job = {
+
+        id: newId(),
+
+        owner: currentUser.id,
+
+        category: value("postCategory"),
+
+        title: value("postTitle"),
+
+        company: value("postCompany"),
+
+        location: value("postLocation"),
+
+        type: value("postType"),
+
+        experience: value("postExperience"),
+
+        salary: value("postSalary"),
+
+        qualification: value("postQualification"),
+
+        description: value("postDescription"),
+
+        demo: false
+
+    };
+
+    if (Object.values(job).some(v => v === "")) {
+
+        alert("Please fill all fields!");
+
+        return;
+
+    }
+
+    db.postedJobs.push(job);
+
+    saveData();
+
+    alert("Job Posted Successfully!");
+
+    [
+
+        "postCompany",
+
+        "postSalary",
+
+        "postQualification",
+
+        "postDescription"
+
+    ].forEach(id => {
+
+        get(id).value = "";
+
+    });
+
+    showDashboard();
+
+}
+
+// =====================================
+
+// APPLY FOR JOB
+
+// =====================================
+
+function applyJob(jobId) {
+
+    if (!currentUser) {
+
+        alert("Please login as a Job Seeker!");
+
+        showPage("login");
+
+        return;
+
+    }
+
+    if (currentUser.role !== "seeker") {
+
+        alert("Only Job Seekers can apply!");
+
+        return;
+
+    }
+
+    if (db.applications.some(app =>
+
+        app.jobId === jobId &&
+
+        app.userId === currentUser.id
+
+    )) {
+
+        alert("You have already applied!");
+
+        return;
+
+    }
+
+    const job = allJobs().find(j => j.id === jobId);
+
+    if (!job) return;
+
+    const skills = prompt(
+
+        "Enter your sample qualification and skills:"
+
+    );
+
+    if (!skills || !skills.trim()) return;
+
+    db.applications.push({
+
+        id: newId(),
+
+        jobId,
+
+        userId: currentUser.id,
+
+        applicant: currentUser.name,
+
+        title: job.title,
+
+        company: job.company,
+
+        skills: skills.trim(),
+
+        status: "Pending"
+
+    });
+
+    saveData();
+
+    alert("Demo Application Submitted Successfully!");
+
+    if (!get("dashboard").classList.contains("hidden")) {
+
+        showDashboard();
+
+    }
+
+}
+
+// =====================================
+
+// SAVE JOB
+
+// =====================================
+
+function toggleSaveJob(jobId) {
+
+    if (!currentUser) {
+
+        alert("Please login to save jobs!");
+
+        showPage("login");
+
+        return;
+
+    }
+
+    if (currentUser.role !== "seeker") {
+
+        alert("Only Job Seekers can save jobs!");
+
+        return;
+
+    }
+
+    if (!allJobs().some(job => job.id === jobId)) return;
+
+    const index = db.savedJobs.findIndex(item =>
+
+        item.userId === currentUser.id &&
+
+        item.jobId === jobId
+
+    );
+
+    if (index >= 0) {
+
+        db.savedJobs.splice(index, 1);
+
+        alert("Job Removed!");
+
+    } else {
+
+        db.savedJobs.push({
+
+            userId: currentUser.id,
+
+            jobId
+
+        });
+
+        alert("Job Saved Successfully!");
+
+    }
+
+    saveData();
+
+    if (!get("dashboard").classList.contains("hidden")) {
+
+        showDashboard();
+
+    } else {
+
+        displayJobs(false);
+
+    }
+
+}
+
+// =====================================
+
+// DELETE JOB
+
+// =====================================
+
+function deleteJob(id) {
+
+    if (!currentUser) return;
+
+    const job = allJobs().find(j => j.id === id);
+
+    if (!job) return;
+
+    const allowed =
+
+        currentUser.role === "admin" ||
+
+        (
+
+            currentUser.role === "recruiter" &&
+
+            job.owner === currentUser.id
+
+        );
+
+    if (!allowed) return;
+
+    if (!confirm("Delete this job?")) return;
+
+    if (job.demo) {
+
+        db.deletedJobs.push(id);
+
+    } else {
+
+        db.postedJobs = db.postedJobs.filter(j => j.id !== id);
+
+    }
+
+    db.applications = db.applications.filter(
+
+        app => app.jobId !== id
+
+    );
+
+    db.savedJobs = db.savedJobs.filter(
+
+        item => item.jobId !== id
+
+    );
+
+    saveData();
+
+    showDashboard();
+
+}
+
+// =====================================
+
+// MANAGE JOBS
+
+// =====================================
+
+function manageCard(job) {
+
+    return `
+
+    <div class="job">
+
+        <h3>${esc(job.title)}</h3>
+
+        <p>${esc(job.company)}</p>
+
+        <p>${esc(job.location)}</p>
+
+        <span class="tag">
+
+        ${job.demo ? "Demo Vacancy" : "User Posted"}
+
+        </span>
+
+        <button class="red"
+
+        onclick="deleteJob(${job.id})">
+
+        Delete Job
+
+        </button>
+
+    </div>`;
+
+}
+
+let adminLimit = 20;
+
+function renderAdminJobs() {
+
+    const jobs = allJobs();
+
+    get("adminJobs").innerHTML =
+
+        jobs.slice(0, adminLimit)
+
+        .map(manageCard).join("");
+
+    get("adminMore").classList.toggle(
+
+        "hidden",
+
+        jobs.length <= adminLimit
+
+    );
+
+}
+
+function loadAdminJobs() {
+
+    if (!currentUser ||
+
+        currentUser.role !== "admin") return;
+
+    adminLimit += 20;
+
+    renderAdminJobs();
+
+}
+
+// =====================================
+
+// DASHBOARD MANAGEMENT
+
+// =====================================
+
+function showDashboard() {
+
+    if (!currentUser) return;
+
+    get("welcome").textContent =
+
+        "Welcome, " + currentUser.name;
+
+    const roles = {
+
+        seeker: "Job Seeker",
+
+        recruiter: "Recruiter",
+
+        admin: "Administrator"
+
+    };
+
+    get("userRole").textContent =
+
+        "Account Type: " + roles[currentUser.role];
+
+    get("seekerPanel").classList.toggle(
+
+        "hidden", currentUser.role !== "seeker"
+
+    );
+
+    get("recruiterPanel").classList.toggle(
+
+        "hidden", currentUser.role !== "recruiter"
+
+    );
+
+    get("adminPanel").classList.toggle(
+
+        "hidden", currentUser.role !== "admin"
+
+    );
+
+    const jobs = allJobs();
+
+    if (currentUser.role === "seeker") {
+
+        const savedIds = db.savedJobs
+
+            .filter(item => item.userId === currentUser.id)
+
+            .map(item => item.jobId);
+
+        get("savedJobList").innerHTML =
+
+            jobs.filter(job => savedIds.includes(job.id))
+
+                .map(jobCard).join("")
+
+            || "No saved jobs yet.";
+
+    }
+
+    if (currentUser.role === "recruiter") {
+
+        get("postedJobList").innerHTML =
+
+            db.postedJobs.filter(job =>
+
+                job.owner === currentUser.id
+
+            ).map(manageCard).join("")
+
+            || "No posted jobs yet.";
+
+    }
+
+    if (currentUser.role === "admin") {
+
+        get("totalUsers").textContent = db.users.length;
+
+        get("totalJobs").textContent = jobs.length;
+
+        get("totalApplications").textContent =
+
+            db.applications.length;
+
+        get("userList").innerHTML =
+
+            db.users.map(user => `
+
+            <div class="job">
+
+                <b>${esc(user.name)}</b>
+
+                <p>${esc(user.email)}</p>
+
+                <p>Role: ${esc(user.role)}</p>
+
+            </div>
+
+            `).join("");
+
+        renderAdminJobs();
+
+    }
+
+    let result = "";
+
+    db.applications.forEach(app => {
+
+        const job = jobs.find(j => j.id === app.jobId);
+
+        const owner =
+
+            currentUser.role === "recruiter" &&
+
+            job &&
+
+            job.owner === currentUser.id;
+
+        if (currentUser.role === "admin" ||
+
+            owner ||
+
+            app.userId === currentUser.id) {
+
+            result += `
+
+            <div class="job">
+
+                <h3>${esc(app.title)}</h3>
+
+                <p>Company: ${esc(app.company)}</p>
+
+                <p>Applicant: ${esc(app.applicant)}</p>
+
+                <p>Skills: ${esc(app.skills)}</p>
+
+                <p><b>Status: ${esc(app.status)}</b></p>
+
+            `;
+
+            if (owner) {
+
+                result += `
+
+                <button class="green"
+
+                onclick="updateStatus(${app.id}, 'Accepted')">
+
+                Accept
+
+                </button>
+
+                <button class="red"
+
+                onclick="updateStatus(${app.id}, 'Rejected')">
+
+                Reject
+
+                </button>`;
+
+            }
+
+            result += "</div>";
+
+        }
+
+    });
+
+    get("applicationList").innerHTML =
+
+        result || "No applications yet.";
+
+}
+
+// =====================================
+
+// UPDATE APPLICATION STATUS
+
+// =====================================
+
+function updateStatus(id, status) {
+
+    if (!currentUser ||
+
+        currentUser.role !== "recruiter") return;
+
+    if (!["Accepted", "Rejected"].includes(status)) return;
+
+    const app = db.applications.find(a => a.id === id);
+
+    if (!app) return;
+
+    const job = allJobs().find(j => j.id === app.jobId);
+
+    if (!job || job.owner !== currentUser.id) return;
+
+    app.status = status;
+
+    saveData();
+
+    showDashboard();
+
+}
+
+// =====================================
+
+// START APPLICATION
+
+// =====================================
+
+saveData();
+
+displayJobs();
+
+</script>
+
+</body>
+
+</html>
